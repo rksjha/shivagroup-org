@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>SCG Social Publisher | Shiva Consultancy Group</title>
+<style>
+:root{--navy:#1A2A4F;--blue:#3B5EA6;--green:#4A9A3C;--gold:#C9A84C;--bg:#F4F6FA;--card:#fff;--line:#E2E7F0;--ink:#1F2937;--soft:#5B6475;--red:#B4232A}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+h1,h2,h3,.brand{font-family:Montserrat,"Segoe UI",Arial,sans-serif;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:.6rem 1rem;font-weight:600}
+.btn{background:var(--blue);color:#fff}.btn:hover{background:#2f4c88}
+.btn-green{background:var(--green);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.btn-red{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{font:inherit;width:100%;padding:.6rem .75rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-weight:600;font-size:.85rem;margin:.9rem 0 .35rem;color:var(--navy)}
+.banner{background:var(--gold);color:var(--navy);text-align:center;font-size:.8rem;font-weight:700;padding:.4rem;letter-spacing:.02em}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.5rem}
+.brand{font-size:1.05rem;font-weight:700}.brand span{color:var(--gold)}
+.who{font-size:.85rem;opacity:.9;display:flex;gap:1rem;align-items:center}
+.who button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:.35rem .7rem}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 90px)}
+nav.side{background:#fff;border-right:1px solid var(--line);padding:1rem .6rem}
+nav.side button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);font-weight:600;margin-bottom:.2rem}
+nav.side button.on{background:#E8EEF9;color:var(--blue)}
+main{padding:1.5rem 2rem;max-width:1100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.row{display:flex;gap:1rem;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
+.muted{color:var(--soft);font-size:.88rem}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:99px;text-transform:uppercase;letter-spacing:.03em}
+.p-draft{background:#EEF0F4;color:var(--soft)}.p-pending{background:#FFF4D6;color:#8A6A12}.p-approved{background:#E3F1E0;color:var(--green)}.p-published{background:#E8EEF9;color:var(--blue)}.p-rejected{background:#FBE4E4;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;color:var(--soft);letter-spacing:.04em}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.kpi b{display:block;font-family:Montserrat,Arial,sans-serif;font-size:1.6rem;color:var(--navy)}
+.kpi span{font-size:.8rem;color:var(--soft)}
+pre{background:#0F1A33;color:#D6E2FF;padding:1rem;border-radius:8px;font-size:.78rem;overflow:auto;white-space:pre-wrap}
+.login{max-width:440px;margin:6vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:2rem}
+.err{color:var(--red);font-size:.85rem;margin-top:.6rem;min-height:1.2em}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;padding:.8rem 1.1rem;border-radius:10px;font-size:.9rem;opacity:0;transition:opacity .25s;pointer-events:none;max-width:360px}
+.toast.show{opacity:1}
+.scope{display:flex;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.9rem}.scope code{color:var(--blue);font-weight:700}
+.bar{fill:var(--blue)}.bar2{fill:var(--green)}
+.comment{border-left:3px solid var(--line);padding:.4rem .8rem;margin:.6rem 0}
+.comment.reply{border-color:var(--blue);margin-left:1.5rem;background:#F6F9FE}
+.steps{display:flex;gap:.4rem;margin:.4rem 0 1rem;flex-wrap:wrap}.steps span{font-size:.75rem;padding:.25rem .6rem;border-radius:6px;background:#EEF0F4;color:var(--soft)}.steps span.on{background:var(--blue);color:#fff}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav.side{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line)}nav.side button{white-space:nowrap;width:auto}main{padding:1rem}}
+</style>
+</head>
+<body>
+<div class="banner">DEMO MODE · Sample data shown until LinkedIn Community Management API access is approved · Internal SCG tool</div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* Reviewer password: only its SHA-256 hash is stored here. Set via publisher/setup.html. */
+const REVIEW_USER = 'linkedin-review';
+const REVIEW_HASH = '';
+
+const PAGES = [
+  {id:'urn:li:organization:shivaconsultancy', name:'Shiva Consultancy Group', followers:4820},
+  {id:'urn:li:organization:drishtibiotech', name:'Drishti Biotech Pvt Ltd', followers:1310},
+  {id:'urn:li:organization:shiveena', name:'SHIVEENA Foundation', followers:690}
+];
+const PILLARS = ['Mon · MSME & Startup','Tue · ESG & Carbon','Wed · Case Insights','Thu · Banking & Debt Resolution','Fri · Tenders & DPR','Sat · Thought Leadership'];
+
+const SEED = () => ({
+  connected:false, page:PAGES[0].id, view:'dashboard',
+  posts:[
+    {id:1,page:PAGES[0].id,pillar:PILLARS[0],text:'Udyam registration unlocks priority-sector lending, delayed-payment protection and scheme eligibility. Five steps every new MSME should complete in its first 90 days.',status:'published',author:'Content Team',approver:'Rakesh Jha',date:'2026-11-23',stats:{imp:2140,clk:96,rea:58,com:7,sha:9}},
+    {id:2,page:PAGES[0].id,pillar:PILLARS[1],text:'Scope 1, 2 and 3: what BRSR Core now expects listed companies and their value chains to report, and how MSME suppliers can prepare.',status:'published',author:'Content Team',approver:'Rakesh Jha',date:'2026-11-24',stats:{imp:3380,clk:151,rea:92,com:12,sha:17}},
+    {id:3,page:PAGES[0].id,pillar:PILLARS[3],text:'A one-time settlement is a negotiation, not a form. What banks look for before accepting an OTS proposal.',status:'published',author:'Content Team',approver:'Rakesh Jha',date:'2026-11-26',stats:{imp:2870,clk:124,rea:71,com:9,sha:11}},
+    {id:4,page:PAGES[0].id,pillar:PILLARS[4],text:'Reading an NIT: eligibility, EMD and turnover criteria in 10 minutes.',status:'published',author:'Content Team',approver:'Rakesh Jha',date:'2026-11-27',stats:{imp:1960,clk:88,rea:44,com:5,sha:6}},
+    {id:5,page:PAGES[0].id,pillar:PILLARS[5],text:'Draft: What 2027 holds for India\'s MSME credit market.',status:'pending',author:'Content Team',approver:'',date:'',stats:null}
+  ],
+  comments:[
+    {post:2,by:'Sample Member A',text:'Very useful. Does BRSR apply to unlisted suppliers?',replies:[]},
+    {post:1,by:'Sample Member B',text:'Is Udyam mandatory for availing the CGTMSE cover?',replies:[]}
+  ],
+  followers:[4510,4580,4630,4690,4740,4820],
+  audit:[{t:'2026-11-23 10:02',e:'Post #1 published to Shiva Consultancy Group'}],
+  nextId:6
+});
+
+let S, user=null;
+function load(){try{S=JSON.parse(localStorage.getItem('scgpub'))||SEED()}catch(e){S=SEED()}}
+function save(){try{localStorage.setItem('scgpub',JSON.stringify(S))}catch(e){}}
+function log(e){const d=new Date();S.audit.unshift({t:d.toISOString().slice(0,16).replace('T',' '),e});save()}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pageName=id=>(PAGES.find(p=>p.id===id)||{}).name;
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+function render(){
+  const a=document.getElementById('app');
+  if(!user){a.innerHTML=loginView();bindLogin();return}
+  if(!S.connected){a.innerHTML=shell(connectView());return}
+  const v={dashboard,compose,approvals,published,comments,analytics,privacy}[S.view]||dashboard;
+  a.innerHTML=shell(v());
+}
+function shell(inner){
+  const tabs=[['dashboard','Dashboard'],['compose','Compose'],['approvals','Approvals'],['published','Published'],['comments','Comments'],['analytics','Analytics'],['privacy','Data & Privacy']];
+  return `<header class="top"><div class="brand">SCG <span>Social Publisher</span></div><div class="who"><span>${esc(user)}</span>${S.connected?`<span>Page: <b>${esc(pageName(S.page))}</b></span>`:''}<button onclick="logout()">Sign out</button></div></header>
+  <div class="layout"><nav class="side">${S.connected?tabs.map(([k,l])=>`<button class="${S.view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join(''):'<button class="on">Connect Page</button>'}</nav><main>${inner}</main></div>`;
+}
+function go(v){S.view=v;save();render();window.scrollTo(0,0)}
+function logout(){user=null;try{sessionStorage.removeItem('scguser')}catch(e){}render()}
+
+function loginView(){return `<div class="login"><div class="brand" style="font-size:1.3rem;color:var(--navy)">SCG <span style="color:var(--gold)">Social Publisher</span></div>
+<p class="muted">Internal tool of Shiva CSG Pvt Ltd (Shiva Consultancy Group) for managing our own LinkedIn Company Pages. Authorised staff only.</p>
+<label for="u">Username</label><input id="u" autocomplete="username">
+<label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
+<div class="err" id="err"></div>
+<button class="btn" style="width:100%;margin-top:.5rem" id="go">Sign in</button>
+<p class="muted" style="margin-top:1rem">Privacy: <a href="../privacy.html">shivagroup.org.in/privacy.html</a></p></div>`}
+function bindLogin(){
+  const f=async()=>{const u=document.getElementById('u').value.trim(),p=document.getElementById('p').value,e=document.getElementById('err');
+    if(!REVIEW_HASH){e.textContent='Reviewer password has not been set up yet.';return}
+    if(u===REVIEW_USER && await sha(p)===REVIEW_HASH){user=u;try{sessionStorage.setItem('scguser',u)}catch(x){}render()}else e.textContent='Incorrect username or password.'};
+  document.getElementById('go').onclick=f;document.getElementById('p').onkeydown=e=>{if(e.key==='Enter')f()};
+}
+
+function connectView(){return `<h2 style="color:var(--navy)">Connect your LinkedIn Company Page</h2>
+<p class="muted">Step 1 of setup. In the live version this button opens LinkedIn's own authorisation page, where a Page administrator signs in on linkedin.com and approves the permissions below. SCG never sees the administrator's LinkedIn password.</p>
+<div class="card"><h3 style="font-size:1rem;margin-bottom:.4rem">Permissions requested</h3>
+<div class="scope"><code>w_organization_social</code><span>Publish posts and reply to comments as our Company Page</span></div>
+<div class="scope"><code>r_organization_social</code><span>Read our Page's posts, comments and reactions</span></div>
+<div class="scope"><code>rw_organization_admin</code><span>Confirm admin role and read Page and post analytics</span></div>
+<p class="muted" style="margin-top:.8rem">Not requested: member connections, email addresses, messages or any data about Pages we do not administer.</p></div>
+<label>Page to manage</label><select id="pg">${PAGES.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+<button class="btn" style="margin-top:1rem" onclick="connect()">Connect with LinkedIn (demo)</button>`}
+function connect(){S.page=document.getElementById('pg').value;S.connected=true;S.view='dashboard';log('LinkedIn Page connected: '+pageName(S.page));render();toast('Connected to '+pageName(S.page)+' (demo authorisation)')}
+
+const pagePosts=()=>S.posts.filter(p=>p.page===S.page);
+function dashboard(){const pp=pagePosts(),pub=pp.filter(p=>p.status==='published'),pend=pp.filter(p=>p.status==='pending');
+  const imp=pub.reduce((a,p)=>a+p.stats.imp,0),eng=pub.reduce((a,p)=>a+p.stats.rea+p.stats.com+p.stats.sha+p.stats.clk,0);
+  const day=new Date().getDay();
+  return `<h2 style="color:var(--navy);margin-bottom:1rem">Dashboard</h2>
+  <div class="row" style="margin-bottom:1rem"><div class="kpi"><b>${pub.length}</b><span>Posts published</span></div><div class="kpi"><b>${pend.length}</b><span>Awaiting approval</span></div><div class="kpi"><b>${imp.toLocaleString('en-IN')}</b><span>Impressions</span></div><div class="kpi"><b>${imp?(eng/imp*100).toFixed(1):0}%</b><span>Engagement rate</span></div></div>
+  <div class="card"><h3 style="font-size:1rem;margin-bottom:.6rem">Weekly content calendar</h3><table><tr><th>Day</th><th>Pillar</th></tr>${PILLARS.map((p,i)=>`<tr${i+1===day?' style="background:#F6F9FE"':''}><td>${p.split(' · ')[0]}</td><td>${p.split(' · ')[1]}</td></tr>`).join('')}</table></div>
+  <div class="card"><h3 style="font-size:1rem;margin-bottom:.6rem">Workflow</h3><p class="muted">Every post follows <b>Draft → Submit for approval → Approved by a reviewer → Published to our Page</b>. Nothing is posted automatically without a person's approval.</p><button class="btn" onclick="go('compose')">Compose a post</button></div>`}
+
+function compose(){return `<h2 style="color:var(--navy)">Compose</h2><div class="steps"><span class="on">1 Draft</span><span>2 Approval</span><span>3 Publish</span></div>
+<div class="card"><label>Page</label><input value="${esc(pageName(S.page))}" disabled>
+<label for="pl">Content pillar</label><select id="pl">${PILLARS.map(p=>`<option>${p}</option>`).join('')}</select>
+<label for="tx">Post text</label><textarea id="tx" maxlength="3000" placeholder="Write the post…" oninput="document.getElementById('cc').textContent=this.value.length"></textarea>
+<p class="muted"><span id="cc">0</span> / 3000 characters</p>
+<div style="display:flex;gap:.6rem;margin-top:.6rem"><button class="btn-ghost" onclick="saveDraft('draft')">Save draft</button><button class="btn" onclick="saveDraft('pending')">Submit for approval</button></div></div>`}
+function saveDraft(st){const t=document.getElementById('tx').value.trim();if(!t){toast('Write the post text first');return}
+  const p={id:S.nextId++,page:S.page,pillar:document.getElementById('pl').value,text:t,status:st,author:user,approver:'',date:'',stats:null};S.posts.push(p);
+  log(`Post #${p.id} ${st==='pending'?'submitted for approval':'saved as draft'}`);toast(st==='pending'?'Submitted for approval':'Draft saved');go('approvals')}
+
+function approvals(){const pp=pagePosts().filter(p=>['draft','pending','approved','rejected'].includes(p.status)).reverse();
+  return `<h2 style="color:var(--navy)">Approvals</h2><div class="steps"><span>1 Draft</span><span class="on">2 Approval</span><span>3 Publish</span></div>
+  ${pp.length?pp.map(p=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:1rem"><b>#${p.id} · ${esc(p.pillar)}</b><span class="pill p-${p.status}">${p.status}</span></div>
+  <p>${esc(p.text)}</p><p class="muted">Author: ${esc(p.author)}${p.approver?' · Approved by '+esc(p.approver):''}</p>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+  ${p.status==='draft'?`<button class="btn" onclick="setSt(${p.id},'pending')">Submit for approval</button>`:''}
+  ${p.status==='pending'?`<button class="btn-green" onclick="setSt(${p.id},'approved')">Approve</button><button class="btn-red" onclick="setSt(${p.id},'rejected')">Reject</button>`:''}
+  ${p.status==='approved'?`<button class="btn-gold" onclick="preview(${p.id})">Review &amp; publish</button>`:''}
+  </div><div id="pv${p.id}"></div></div>`).join(''):'<div class="card muted">No posts awaiting action.</div>'}`}
+function setSt(id,st){const p=S.posts.find(x=>x.id===id);p.status=st;if(st==='approved')p.approver=user;log(`Post #${id} ${st}`);save();render();toast('Post #'+id+' '+st)}
+function preview(id){const p=S.posts.find(x=>x.id===id);
+  document.getElementById('pv'+id).innerHTML=`<p class="muted" style="margin-top:1rem">Request sent to LinkedIn when you publish:</p><pre>POST https://api.linkedin.com/rest/posts
+LinkedIn-Version: 202511
+{
+  "author": "${p.page}",
+  "commentary": ${esc(JSON.stringify(p.text))},
+  "visibility": "PUBLIC",
+  "distribution": { "feedDistribution": "MAIN_FEED" },
+  "lifecycleState": "PUBLISHED"
+}</pre><button class="btn" onclick="publish(${id})">Publish to ${esc(pageName(p.page))}</button>`}
+function publish(id){const p=S.posts.find(x=>x.id===id);p.status='published';p.date=new Date().toISOString().slice(0,10);p.stats={imp:0,clk:0,rea:0,com:0,sha:0};
+  log(`Post #${id} published to ${pageName(p.page)}`);toast('Published (demo). Analytics will appear as LinkedIn reports them.');go('published')}
+
+function published(){const pp=pagePosts().filter(p=>p.status==='published').reverse();
+  return `<h2 style="color:var(--navy)">Published</h2><div class="steps"><span>1 Draft</span><span>2 Approval</span><span class="on">3 Publish</span></div>
+  <div class="card"><table><tr><th>#</th><th>Date</th><th>Post</th><th>Impressions</th><th>Reactions</th><th>Comments</th></tr>
+  ${pp.map(p=>`<tr><td>${p.id}</td><td>${p.date}</td><td>${esc(p.text.slice(0,90))}${p.text.length>90?'…':''}<br><span class="muted">${esc(p.pillar)} · approved by ${esc(p.approver)}</span></td><td>${p.stats.imp.toLocaleString('en-IN')}</td><td>${p.stats.rea}</td><td>${p.stats.com}</td></tr>`).join('')}</table></div>`}
+
+function comments(){const pp=pagePosts();const cs=S.comments.filter(c=>pp.some(p=>p.id===c.post));
+  return `<h2 style="color:var(--navy)">Comments on our posts</h2><p class="muted">Replies are posted as the Company Page, one at a time, by a person. Commenter names are sample data in demo mode.</p>
+  ${cs.map((c,i)=>{const p=pp.find(x=>x.id===c.post);return `<div class="card"><p class="muted">On post #${p.id}: ${esc(p.text.slice(0,70))}…</p>
+  <div class="comment"><b>${esc(c.by)}</b><br>${esc(c.text)}</div>${c.replies.map(r=>`<div class="comment reply"><b>${esc(pageName(S.page))}</b><br>${esc(r)}</div>`).join('')}
+  <label>Reply as ${esc(pageName(S.page))}</label><textarea id="rp${i}" style="min-height:70px"></textarea><button class="btn" style="margin-top:.5rem" onclick="reply(${i})">Post reply</button></div>`}).join('')||'<div class="card muted">No comments yet.</div>'}`}
+function reply(i){const cs=S.comments.filter(c=>pagePosts().some(p=>p.id===c.post));const t=document.getElementById('rp'+i).value.trim();if(!t)return;cs[i].replies.push(t);log('Replied to a comment on post #'+cs[i].post);save();render();toast('Reply posted as the Page (demo)')}
+
+function analytics(){const pub=pagePosts().filter(p=>p.status==='published'&&p.stats.imp>0);const max=Math.max(1,...pub.map(p=>p.stats.imp));
+  const W=640,bh=28,gap=12,H=pub.length*(bh+gap)+10;
+  const bars=pub.map((p,i)=>{const w=(p.stats.imp/max)*(W-260);return `<text x="0" y="${i*(bh+gap)+19}" font-size="12" fill="#5B6475">#${p.id} ${esc(p.pillar.split(' · ')[1])}</text><rect class="bar" x="200" y="${i*(bh+gap)}" width="${w}" height="${bh}" rx="4"/><text x="${205+w}" y="${i*(bh+gap)+19}" font-size="12" fill="#1A2A4F">${p.stats.imp.toLocaleString('en-IN')}</text>`}).join('');
+  const f=S.followers,fmin=Math.min(...f)-50,fmax=Math.max(...f)+50,pts=f.map((v,i)=>`${40+i*110},${180-(v-fmin)/(fmax-fmin)*150}`).join(' ');
+  const mon=['Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `<h2 style="color:var(--navy);margin-bottom:1rem">Analytics · ${esc(pageName(S.page))}</h2>
+  <div class="card"><h3 style="font-size:1rem;margin-bottom:.8rem">Impressions by post</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Impressions by post">${bars}</svg></div>
+  <div class="card"><h3 style="font-size:1rem;margin-bottom:.8rem">Page followers</h3><svg viewBox="0 0 640 210" width="100%" role="img" aria-label="Follower trend"><polyline points="${pts}" fill="none" stroke="#4A9A3C" stroke-width="3"/>${f.map((v,i)=>`<circle cx="${40+i*110}" cy="${180-(v-fmin)/(fmax-fmin)*150}" r="4" fill="#4A9A3C"/><text x="${40+i*110}" y="204" font-size="12" text-anchor="middle" fill="#5B6475">${mon[i]}</text><text x="${40+i*110}" y="${170-(v-fmin)/(fmax-fmin)*150}" font-size="11" text-anchor="middle" fill="#1A2A4F">${v.toLocaleString('en-IN')}</text>`).join('')}</svg></div>
+  <div class="card"><table><tr><th>#</th><th>Impressions</th><th>Clicks</th><th>Reactions</th><th>Comments</th><th>Shares</th><th>Eng. rate</th></tr>${pub.map(p=>{const s=p.stats;return `<tr><td>${p.id}</td><td>${s.imp.toLocaleString('en-IN')}</td><td>${s.clk}</td><td>${s.rea}</td><td>${s.com}</td><td>${s.sha}</td><td>${((s.clk+s.rea+s.com+s.sha)/s.imp*100).toFixed(1)}%</td></tr>`}).join('')}</table>
+  <p class="muted" style="margin-top:.8rem">Source in live mode: LinkedIn organizationalEntityShareStatistics and organizationalEntityFollowerStatistics for our own Page only. Aggregate figures; used internally to plan content.</p></div>`}
+
+function privacy(){return `<h2 style="color:var(--navy)">Data &amp; Privacy</h2>
+<div class="card"><p>This tool manages only Pages that Shiva CSG Pvt Ltd administers. LinkedIn data is used internally to publish, reply and review performance. It is not used for advertising, lead generation or sales outreach and is not shared with anyone else. Full policy: <a href="../privacy.html">shivagroup.org.in/privacy.html</a></p>
+<button class="btn-red" onclick="wipe()">Delete all LinkedIn data held by this tool</button><p class="muted" style="margin-top:.5rem">Removes stored posts, comments, analytics and the Page connection. Used when LinkedIn or a member requests deletion, or access is revoked.</p>
+<button class="btn-ghost" style="margin-top:.5rem" onclick="S=SEED();save();render();toast('Demo sample data restored')">Restore demo sample data</button></div>
+<div class="card"><h3 style="font-size:1rem;margin-bottom:.6rem">Audit log</h3><table><tr><th>Time (UTC)</th><th>Action</th></tr>${S.audit.slice(0,15).map(a=>`<tr><td>${a.t}</td><td>${esc(a.e)}</td></tr>`).join('')}</table></div>`}
+function wipe(){S={...SEED(),posts:[],comments:[],connected:false,audit:[]};log('All LinkedIn data deleted and Page disconnected');save();render();toast('All LinkedIn data deleted')}
+
+load();try{user=sessionStorage.getItem('scguser')}catch(e){}render();
+</script>
+</body>
+</html>

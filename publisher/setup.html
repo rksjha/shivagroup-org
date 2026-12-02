@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Set reviewer password | SCG Social Publisher</title>
+<style>
+body{margin:0;font-family:Lato,"Segoe UI",Arial,sans-serif;background:#F4F6FA;color:#1F2937}
+.box{max-width:520px;margin:6vh auto;background:#fff;border:1px solid #E2E7F0;border-radius:14px;padding:2rem}
+h1{font-family:Montserrat,Arial,sans-serif;color:#1A2A4F;font-size:1.3rem;margin:0 0 .5rem}
+label{display:block;font-weight:700;font-size:.85rem;margin:1rem 0 .35rem;color:#1A2A4F}
+input{font:inherit;width:100%;box-sizing:border-box;padding:.6rem .75rem;border:1px solid #E2E7F0;border-radius:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:.6rem 1rem;background:#3B5EA6;color:#fff;cursor:pointer;margin-top:1rem}
+.out{margin-top:1.2rem;background:#0F1A33;color:#D6E2FF;padding:1rem;border-radius:8px;font-family:Consolas,monospace;font-size:.8rem;word-break:break-all;display:none}
+p{font-size:.92rem;line-height:1.55}.muted{color:#5B6475;font-size:.85rem}.err{color:#B4232A;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Set the LinkedIn reviewer password</h1>
+<p>Username for the reviewer: <b>linkedin-review</b></p>
+<p class="muted">Choose a new password used only for this demo (not your LinkedIn, email or any other password). It never leaves this page: the page turns it into a one-way code. Send only that code to Claude.</p>
+<label for="p1">New password (at least 10 characters)</label><input id="p1" type="password" autocomplete="new-password">
+<label for="p2">Type it again</label><input id="p2" type="password" autocomplete="new-password">
+<div class="err" id="err"></div>
+<button id="go">Create code</button>
+<div class="out" id="out"></div>
+<p class="muted" id="hint" style="display:none">Copy the code above and paste it to Claude. Keep the password itself for the LinkedIn form.</p>
+</div>
+<script>
+document.getElementById('go').onclick=async()=>{
+  const a=document.getElementById('p1').value,b=document.getElementById('p2').value,e=document.getElementById('err');e.textContent='';
+  if(a.length<10){e.textContent='Use at least 10 characters.';return}
+  if(a!==b){e.textContent='The two passwords do not match.';return}
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(a));
+  const hex=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const o=document.getElementById('out');o.textContent=hex;o.style.display='block';document.getElementById('hint').style.display='block';
+  document.getElementById('p1').value='';document.getElementById('p2').value='';
+};
+</script>
+</body>
+</html>
